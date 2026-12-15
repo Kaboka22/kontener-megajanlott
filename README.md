@@ -102,6 +102,16 @@ curl -i http://10.254.0.88:30642/health
 HTTP/1.1 200 OK
 ```
 
+Böngészőből, port továbbítással a jump hoston át:
+
+```bash
+ssh -i kulcs.pem -N -L 8080:10.254.0.88:30642 kube@130.127.132.222
+```
+
+![Frontend, Info gomb](img/frontend-info.png)
+
+![Frontend, Compute gomb](img/frontend-compute.png)
+
 ## 5. Terhelésgenerálás
 
 A load-generator-config ConfigMap értékei envFrom-mal kerülnek a konténerbe.
