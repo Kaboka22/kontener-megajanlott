@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Kubernetes homework</title>
+</head>
+<body>
+  <h1>Kubernetes homework - WUUM9C</h1>
+  <button onclick="call('/api/message')">Message</button>
+  <button onclick="call('/api/info')">Info</button>
+  <button onclick="call('/api/compute?seconds=5')">Compute</button>
+  <pre id="out"></pre>
+  <script>
+    async function call(path) {
+      const out = document.getElementById('out');
+      out.textContent = '...';
+      const r = await fetch(path);
+      out.textContent = await r.text();
+    }
+  </script>
+</body>
+</html>

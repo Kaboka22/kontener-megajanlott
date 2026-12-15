@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: python-backend
+  namespace: wuum9c
+spec:
+  type: ClusterIP
+  selector:
+    app: python-backend
+  ports:
+  - port: 8642
+    targetPort: 5000
